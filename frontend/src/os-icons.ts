@@ -14,7 +14,7 @@ import {
   siRockylinux,
   siUbuntu,
   type SimpleIcon,
-} from 'simple-icons/icons';
+} from 'simple-icons';
 import type { HostSystemInfo } from './cloud-api';
 
 const DISTRO_ICONS: Record<string, SimpleIcon> = {

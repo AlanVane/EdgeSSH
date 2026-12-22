@@ -55,7 +55,7 @@
 
 ## CLI / Agent 调用
 
-本地 Agent 可以通过 CLI 使用现有主机、SSH 和文件功能，使用 Cloudflare Access 浏览器登录并复用令牌。需要先部署本次代码并安装 Node.js 22.12+ 与 cloudflared。
+本地 Agent 可以通过 CLI 使用现有主机、SSH 和文件功能，使用 Cloudflare Access 浏览器登录并复用令牌。需要先部署本次代码并安装 Node.js 26+ 与 cloudflared。
 
 ```sh
 npm --prefix cli ci
@@ -599,7 +599,7 @@ Preview Worker 和 EdgeSSH 主界面运行在不同的 Origin 上,能减少被�
 Requirements:
 
 ```text
-Node.js >= 22.12
+Node.js >= 26
 npm
 Cloudflare Wrangler
 ```

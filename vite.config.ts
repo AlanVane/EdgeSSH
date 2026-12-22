@@ -18,14 +18,16 @@ export default defineConfig({
       },
     },
   },
-  esbuild: {
-    // xterm 6 is already optimized; syntax minification can break DECRQM handling.
-    minifySyntax: false,
-  },
   build: {
     outDir: '../dist',
     emptyOutDir: true,
     sourcemap: false,
     modulePreload: { polyfill: false },
+    rolldownOptions: {
+      output: {
+        // xterm 6 is already optimized; syntax compression can break DECRQM handling.
+        minify: { compress: false, mangle: true, codegen: true },
+      },
+    },
   },
 });
