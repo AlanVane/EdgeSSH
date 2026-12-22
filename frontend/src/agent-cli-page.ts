@@ -17,7 +17,7 @@ export class AgentCliPage {
         <p>${text('让本地 Agent 使用你的 SSH 主机与文件。', 'Connect your local agent to your SSH hosts and files.')}</p></div>
         <a class="home-button" href="${docsUrl}" target="_blank" rel="noopener noreferrer" data-docs>${text('完整文档', 'Documentation')}</a>
       </header>
-      <p class="agent-cli-requirements">Node.js 22.12+ · cloudflared · Cloudflare Access</p>
+      <p class="agent-cli-requirements">Node.js 26+ · cloudflared · Cloudflare Access</p>
       <p class="home-notice" data-provider-warning hidden>${text('当前站点使用 GitHub 登录，CLI 暂不支持。需先由管理员将站点配置为 Cloudflare Access，不能直接复用网页登录。', 'This site uses GitHub sign-in, which the CLI does not support yet. An administrator must configure Cloudflare Access first; the browser session cannot be reused.')}</p>
       <div class="agent-cli-steps">
         <section aria-labelledby="agent-cli-install"><h2 id="agent-cli-install">01 ${text('安装', 'Install')}</h2>

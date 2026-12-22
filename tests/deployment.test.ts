@@ -5,8 +5,16 @@ import { parse, stringify } from 'smol-toml';
 import { ensureDatabase } from '../scripts/cloudflare-d1.ts';
 import { createDeploymentConfig, createPreviewDeploymentConfig, readDeploymentSettings } from '../scripts/deployment-config.ts';
 
+function plain<T>(value: T): T {
+  if (Array.isArray(value)) return value.map(plain) as T;
+  if (value && typeof value === 'object') {
+    return Object.fromEntries(Object.entries(value).map(([key, entry]) => [key, plain(entry)])) as T;
+  }
+  return value;
+}
+
 const templateText = await readFile(new URL('../wrangler.toml', import.meta.url), 'utf8');
-const template = parse(templateText);
+const template = plain(parse(templateText));
 const env = {
   CLOUDFLARE_ACCOUNT_ID: 'a'.repeat(32),
   CLOUDFLARE_API_TOKEN: 'test-token-not-a-real-credential',
@@ -48,7 +56,7 @@ test('generated config preserves application bindings and paths without persisti
   for (const value of [env.CLOUDFLARE_API_TOKEN, ...Object.values(settings.secrets)]) {
     assert.equal(serialized.includes(value), false);
   }
-  assert.deepEqual(parse(serialized), config);
+  assert.deepEqual(plain(parse(serialized)), config);
   assert.deepEqual(template, before);
 });
 
@@ -67,7 +75,7 @@ test('main and preview configs use the same preview origin and isolate preview b
 test('main and both preview deployment paths disable billable Worker telemetry by default', async () => {
   const main = createDeploymentConfig(template, settings, database);
   const preview = createPreviewDeploymentConfig(template, settings, 'https://edgessh-preview.example.com');
-  const manualPreview = parse(await readFile(new URL('../wrangler.preview.toml', import.meta.url), 'utf8'));
+  const manualPreview = plain(parse(await readFile(new URL('../wrangler.preview.toml', import.meta.url), 'utf8')));
   for (const config of [main, preview, manualPreview]) {
     assert.equal(config.logpush, false);
     assert.deepEqual(config.observability, {

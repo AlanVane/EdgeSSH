@@ -4,7 +4,7 @@ import { accessToken, cloudflared, loadConfig, saveConfig, siteOrigin } from './
 import { Client } from './lib/client.mjs';
 import { connect, download, execute, hostByName, sftp, terminal, upload } from './lib/operations.mjs';
 
-const help = `EdgeSSH CLI — Node.js >=22.12 and cloudflared required
+const help = `EdgeSSH CLI — Node.js >=26 and cloudflared required
 
   edgessh login --url https://ssh.example.com  Open Access login and save site
   edgessh status                             Show authenticated workspace

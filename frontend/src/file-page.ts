@@ -193,6 +193,6 @@ export class FilePage {
   confirmLeave(): boolean {
     // 编辑器的未保存内容由断开流程统一自动保存，这里只打断正在进行的传输。
     const progress = this.panel.querySelector<HTMLElement>('#file-manager-progress')!;
-    return progress.hidden || confirm('文件正在传输，离开或断开连接将取消传输。仍要继续吗？');
+    return progress.hidden !== false || confirm('文件正在传输，离开或断开连接将取消传输。仍要继续吗？');
   }
 }

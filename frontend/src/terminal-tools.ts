@@ -173,7 +173,7 @@ export function createTerminalTools(options: TerminalToolsOptions): TerminalTool
     options.focusTerminal();
   });
 
-  editorToggle.addEventListener('click', () => setEditorOpen(editor.hidden));
+  editorToggle.addEventListener('click', () => setEditorOpen(editor.hidden !== false));
   editorClose.addEventListener('click', () => {
     setEditorOpen(false);
     editorToggle.focus();
@@ -198,7 +198,7 @@ export function createTerminalTools(options: TerminalToolsOptions): TerminalTool
     options.focusTerminal();
   });
   sendButton.addEventListener('click', () => sendCommand('all'));
-  sendMenuButton.addEventListener('click', () => setSendMenuOpen(sendOptions.hidden));
+  sendMenuButton.addEventListener('click', () => setSendMenuOpen(sendOptions.hidden !== false));
   sendOptions.addEventListener('click', (event) => {
     const item = (event.target as HTMLElement).closest<HTMLButtonElement>('[data-command-send]');
     if (!item) return;
